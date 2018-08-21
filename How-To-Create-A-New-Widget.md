@@ -105,3 +105,6 @@ Add to index.js:
 text: { conversionFunction: require('./text') },
 ```
 
+### Other
+[This commit](https://github.com/wmfs/viewscript/commit/aca3717a8372603e2c774c5fb5c5bb49b2ad041b) shows how to create the button list widget following the steps described above.
+
