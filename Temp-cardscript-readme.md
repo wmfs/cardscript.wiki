@@ -142,56 +142,60 @@ Cards are constructed from an ordered list of "__elements__".
 * Consider an element as an area of a view responsible for a particular task: either collecting a specific piece of information from a user or visualising some data.
 * As such, elements can be interactive ([`Input.Text`](#list-Input.Text), [`Input.Number`](#list-Input.Number), etc.) and non-interactive ([`Jumbotron`](#list-Jumbotron), [`Media`](#list-Media) etc.)
 * The order that `Element` objects appear within a view definition is important - representing the order users will encounter them.
-* Cardscript is a delightful walled-garden, offering a fixed set of 42 p re-configured elements. If you need another element-type or an extra attribute... [pull requests are very welcome!](https://github.com/wmfs/Cardscript/blob/master/CONTRIBUTING.md) :blush:
+* Cardscript is a delightful walled-garden, offering a fixed set of 46 p re-configured elements. If you need another element-type or an extra attribute... [pull requests are very welcome!](https://github.com/wmfs/Cardscript/blob/master/CONTRIBUTING.md) :blush:
 
-__Ahead of the [Reference](#reference) section, here's a quick summary of the 42 elements supported in Cardscript `0.0.6`:__
+__Ahead of the [Reference](#reference) section, here's a quick summary of the 46 elements supported in Cardscript `0.0.6`:__
 
 #### <a name="element-summary"></a>Element summary
 
 | Element Type      | Description |
 | -----------      | ----------- |
-| [`Action`](#list-Action) |  |
 | [`Action.Cancel`](#list-Action.Cancel) | Allows to cancel out of a form. |
 | [`Action.OpenUrl`](#list-Action.OpenUrl) | When invoked, show the given url either by launching it in an external web browser or showing in-situ with embedded web browser. |
 | [`Action.Save`](#list-Action.Save) | Allows to save a form to continue later. |
 | [`Action.ShowCard`](#list-Action.ShowCard) | Defines an AdaptiveCard which is shown to the user when the button or link is clicked. |
 | [`Action.Submit`](#list-Action.Submit) | Gathers input fields, merges with optional data field, and sends an event to the client. It is up to the client to determine how this data is processed. For example: With BotFramework bots, the client would send an activity through the messaging medium to the bot. |
 | [`ActionSet`](#list-ActionSet) | ActionSet allows actions to be displayed within a card. |
-| [`Actions`](#list-Actions) |  |
 | [`AdaptiveCard`](#list-AdaptiveCard) | Root element in an Adaptive Card. |
-| [`CardElement`](#list-CardElement) |  |
-| [`CardElements`](#list-CardElements) |  |
-| [`CardView`](#list-CardView) | A container which opens a modal when clicked on to show a card. |
-| [`ChoiceInputStyle`](#list-ChoiceInputStyle) | Style hint for `Input.ChoiceSet`. |
+| [`AddressBlock`](#list-AddressBlock) | Displays an address. |
+| [`CardList`](#list-CardList) | A container which opens a modal when clicked on to show a card. |
+| [`Chip`](#list-Chip) | A chip to display some text. |
 | [`Collapsible`](#list-Collapsible) | A container which expands when clicked on to show a card. |
 | [`Column`](#list-Column) | Defines a container that is part of a ColumnSet. |
 | [`ColumnSet`](#list-ColumnSet) | ColumnSet divides a region into Columns, allowing elements to sit side-by-side. |
 | [`Container`](#list-Container) | Containers group items together. |
 | [`Fact`](#list-Fact) | Describes a Fact in a FactSet as a key/value pair. |
 | [`FactSet`](#list-FactSet) | The FactSet element displays a series of facts (i.e. name/value pairs) in a tabular form. |
-| [`HorizontalAlignment`](#list-HorizontalAlignment) | Controls how elements are horizontally positioned within their container. |
 | [`Image`](#list-Image) | Displays an image. |
 | [`ImageSet`](#list-ImageSet) | The ImageSet displays a collection of Images similar to a gallery. |
-| [`ImageSize`](#list-ImageSize) | Controls the approximate size of the image. The physical dimensions will vary per host. Specify `"auto"` for true image dimension, or `"stretch"` to force it to fill the container. |
-| [`ImageStyle`](#list-ImageStyle) | Controls how this `Image` is displayed. |
+| [`Input.Address`](#list-Input.Address) | Lets a user enter an address. |
+| [`Input.ApiLookup`](#list-Input.ApiLookup) | Lets a user look up a value via an API. |
 | [`Input.Choice`](#list-Input.Choice) | Describes a choice for use in a ChoiceSet. |
 | [`Input.ChoiceSet`](#list-Input.ChoiceSet) | Allows a user to input a Choice. |
+| [`Input.Currency`](#list-Input.Currency) | Lets a user enter a currency value. |
 | [`Input.Date`](#list-Input.Date) | Lets a user choose a date. |
+| [`Input.DateTime`](#list-Input.DateTime) | Lets a user enter a telephone number. |
+| [`Input.Email`](#list-Input.Email) | Lets a user enter an email. |
+| [`Input.FileUpload`](#list-Input.FileUpload) | Lets a user upload a file. |
+| [`Input.Gender`](#list-Input.Gender) | Lets a user enter a gender. |
+| [`Input.Name`](#list-Input.Name) | Lets a user enter a name. |
 | [`Input.Number`](#list-Input.Number) | Allows a user to enter a number. |
+| [`Input.Signature`](#list-Input.Signature) | Lets a user enter a signature. |
 | [`Input.Slider`](#list-Input.Slider) | Lets a user enter value with a slider. |
+| [`Input.TelephoneNumber`](#list-Input.TelephoneNumber) | Lets a user enter a telephone number. |
 | [`Input.Text`](#list-Input.Text) | Lets a user enter text. |
 | [`Input.Time`](#list-Input.Time) | Lets a user select a time. |
 | [`Input.Toggle`](#list-Input.Toggle) | Lets a user choose between two options. |
 | [`Jumbotron`](#list-Jumbotron) | An element typically placed at the top of a card to describe its purpose. |
+| [`Map`](#list-Map) | Displays a map. |
 | [`Media`](#list-Media) | Displays a media player for audio or video content. |
 | [`MediaSource`](#list-MediaSource) | Defines a source for a Media element |
-| [`SeparatorStyle`](#list-SeparatorStyle) | Indicates whether there should be a visible separator (i.e. a line) between the element and its predecessor. If not specified, no separator is displayed. A separator will only be displayed if there is a preceding element. |
-| [`SpacingStyle`](#list-SpacingStyle) | Controls the amount of spacing between this element and the preceding element. |
+| [`PhaseBanner`](#list-PhaseBanner) | Displays a banner highlighting a phase. |
+| [`Separator`](#list-Separator) | Displays a horizontal line. |
 | [`Tab`](#list-Tab) | Defines a container that is part of a TabSet. |
 | [`TabSet`](#list-TabSet) | TabSet allows to display content through various tabs. |
 | [`Table`](#list-Table) | Displays text, allowing control over font sizes, weight, and color. |
 | [`TextBlock`](#list-TextBlock) | Displays text, allowing control over font sizes, weight, and color. |
-| [`TextInputStyle`](#list-TextInputStyle) | Style hint for `Input.Text`. |
 
 
 ### <a name="container"></a>Containers
@@ -343,8 +347,6 @@ Apps are expected to provide the following details via an `env` object when eval
 <!--| Attribute Name | Type | Description |-->
 <!--| &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; | -&#45;&#45;&#45;&#45;| -&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; |-->
 <!---->
-<!--| `Action` | `` |  |-->
-<!---->
 <!--| `Action.OpenUrl` | `object` |  |-->
 <!---->
 <!--| `Action.ShowCard` | `object` |  |-->
@@ -355,17 +357,9 @@ Apps are expected to provide the following details via an `env` object when eval
 <!---->
 <!--| `Action.Submit` | `object` |  |-->
 <!---->
-<!--| `Actions` | `array` |  |-->
-<!---->
 <!--| `AdaptiveCard` | `object` |  |-->
 <!---->
-<!--| `CardElement` | `` |  |-->
-<!---->
-<!--| `CardElements` | `array` |  |-->
-<!---->
 <!--| `Input.Choice` | `object` |  |-->
-<!---->
-<!--| `ChoiceInputStyle` | `string` |  |-->
 <!---->
 <!--| `Tab` | `object` |  |-->
 <!---->
@@ -383,19 +377,21 @@ Apps are expected to provide the following details via an `env` object when eval
 <!---->
 <!--| `FactSet` | `object` |  |-->
 <!---->
-<!--| `HorizontalAlignment` | `string` |  |-->
-<!---->
 <!--| `MediaSource` | `object` |  |-->
+<!---->
+<!--| `AddressBlock` | `object` |  |-->
+<!---->
+<!--| `Map` | `object` |  |-->
+<!---->
+<!--| `PhaseBanner` | `object` |  |-->
+<!---->
+<!--| `Separator` | `object` |  |-->
 <!---->
 <!--| `Media` | `object` |  |-->
 <!---->
 <!--| `Image` | `object` |  |-->
 <!---->
 <!--| `ImageSet` | `object` |  |-->
-<!---->
-<!--| `ImageSize` | `string` |  |-->
-<!---->
-<!--| `ImageStyle` | `string` |  |-->
 <!---->
 <!--| `Input.ChoiceSet` | `object` |  |-->
 <!---->
@@ -404,6 +400,26 @@ Apps are expected to provide the following details via an `env` object when eval
 <!--| `Input.Number` | `object` |  |-->
 <!---->
 <!--| `Input.Slider` | `object` |  |-->
+<!---->
+<!--| `Input.FileUpload` | `object` |  |-->
+<!---->
+<!--| `Input.Email` | `object` |  |-->
+<!---->
+<!--| `Input.Currency` | `object` |  |-->
+<!---->
+<!--| `Input.Address` | `object` |  |-->
+<!---->
+<!--| `Input.ApiLookup` | `object` |  |-->
+<!---->
+<!--| `Input.Gender` | `object` |  |-->
+<!---->
+<!--| `Input.Name` | `object` |  |-->
+<!---->
+<!--| `Input.Signature` | `object` |  |-->
+<!---->
+<!--| `Input.TelephoneNumber` | `object` |  |-->
+<!---->
+<!--| `Input.DateTime` | `object` |  |-->
 <!---->
 <!--| `Input.Text` | `object` |  |-->
 <!---->
@@ -415,91 +431,74 @@ Apps are expected to provide the following details via an `env` object when eval
 <!---->
 <!--| `TextBlock` | `object` |  |-->
 <!---->
-<!--| `SeparatorStyle` | `object` |  |-->
-<!---->
-<!--| `SpacingStyle` | `string` |  |-->
-<!---->
-<!--| `TextInputStyle` | `string` |  |-->
-<!---->
 <!--| `Jumbotron` | `object` |  |-->
+<!---->
+<!--| `Chip` | `object` |  |-->
 <!---->
 <!--| `Collapsible` | `object` |  |-->
 <!---->
-<!--| `CardView` | `object` |  |-->
+<!--| `CardList` | `object` |  |-->
 <!---->
 <!--| `attributes` | `object` | A key/value object for configuring each element - the content of which is dependent on the element's `type`. |-->
 
 ### <a name="attributes"></a>Card Elements
 
-Cardscript `0.0.6` supports a set of 42 common attributes from which elements can be configured.
+Cardscript `0.0.6` supports a set of 46 common attributes from which elements can be configured.
 Not one element-type requires all these attributes. Attributes are often optional and some element-types don't need an `attributes` object at all.
 
 | Element Name | Type | Description |
 | -------------- | -----| ----------- |
-| `Action` | `` |  |
 | `Action.Cancel` | `object` | Allows to cancel out of a form. |
 | `Action.OpenUrl` | `object` | When invoked, show the given url either by launching it in an external web browser or showing in-situ with embedded web browser. |
 | `Action.Save` | `object` | Allows to save a form to continue later. |
 | `Action.ShowCard` | `object` | Defines an AdaptiveCard which is shown to the user when the button or link is clicked. |
 | `Action.Submit` | `object` | Gathers input fields, merges with optional data field, and sends an event to the client. It is up to the client to determine how this data is processed. For example: With BotFramework bots, the client would send an activity through the messaging medium to the bot. |
 | `ActionSet` | `object` | ActionSet allows actions to be displayed within a card. |
-| `Actions` | `array` |  |
 | `AdaptiveCard` | `object` | Root element in an Adaptive Card. |
-| `CardElement` | `` |  |
-| `CardElements` | `array` |  |
-| `CardView` | `object` | A container which opens a modal when clicked on to show a card. |
-| `ChoiceInputStyle` | `string` | Style hint for `Input.ChoiceSet`. |
+| `AddressBlock` | `object` | Displays an address. |
+| `CardList` | `object` | A container which opens a modal when clicked on to show a card. |
+| `Chip` | `object` | A chip to display some text. |
 | `Collapsible` | `object` | A container which expands when clicked on to show a card. |
 | `Column` | `object` | Defines a container that is part of a ColumnSet. |
 | `ColumnSet` | `object` | ColumnSet divides a region into Columns, allowing elements to sit side-by-side. |
 | `Container` | `object` | Containers group items together. |
 | `Fact` | `object` | Describes a Fact in a FactSet as a key/value pair. |
 | `FactSet` | `object` | The FactSet element displays a series of facts (i.e. name/value pairs) in a tabular form. |
-| `HorizontalAlignment` | `string` | Controls how elements are horizontally positioned within their container. |
 | `Image` | `object` | Displays an image. |
 | `ImageSet` | `object` | The ImageSet displays a collection of Images similar to a gallery. |
-| `ImageSize` | `string` | Controls the approximate size of the image. The physical dimensions will vary per host. Specify `"auto"` for true image dimension, or `"stretch"` to force it to fill the container. |
-| `ImageStyle` | `string` | Controls how this `Image` is displayed. |
+| `Input.Address` | `object` | Lets a user enter an address. |
+| `Input.ApiLookup` | `object` | Lets a user look up a value via an API. |
 | `Input.Choice` | `object` | Describes a choice for use in a ChoiceSet. |
 | `Input.ChoiceSet` | `object` | Allows a user to input a Choice. |
+| `Input.Currency` | `object` | Lets a user enter a currency value. |
 | `Input.Date` | `object` | Lets a user choose a date. |
+| `Input.DateTime` | `object` | Lets a user enter a telephone number. |
+| `Input.Email` | `object` | Lets a user enter an email. |
+| `Input.FileUpload` | `object` | Lets a user upload a file. |
+| `Input.Gender` | `object` | Lets a user enter a gender. |
+| `Input.Name` | `object` | Lets a user enter a name. |
 | `Input.Number` | `object` | Allows a user to enter a number. |
+| `Input.Signature` | `object` | Lets a user enter a signature. |
 | `Input.Slider` | `object` | Lets a user enter value with a slider. |
+| `Input.TelephoneNumber` | `object` | Lets a user enter a telephone number. |
 | `Input.Text` | `object` | Lets a user enter text. |
 | `Input.Time` | `object` | Lets a user select a time. |
 | `Input.Toggle` | `object` | Lets a user choose between two options. |
 | `Jumbotron` | `object` | An element typically placed at the top of a card to describe its purpose. |
+| `Map` | `object` | Displays a map. |
 | `Media` | `object` | Displays a media player for audio or video content. |
 | `MediaSource` | `object` | Defines a source for a Media element |
-| `SeparatorStyle` | `object` | Indicates whether there should be a visible separator (i.e. a line) between the element and its predecessor. If not specified, no separator is displayed. A separator will only be displayed if there is a preceding element. |
-| `SpacingStyle` | `string` | Controls the amount of spacing between this element and the preceding element. |
+| `PhaseBanner` | `object` | Displays a banner highlighting a phase. |
+| `Separator` | `object` | Displays a horizontal line. |
 | `Tab` | `object` | Defines a container that is part of a TabSet. |
 | `TabSet` | `object` | TabSet allows to display content through various tabs. |
 | `Table` | `object` | Displays text, allowing control over font sizes, weight, and color. |
 | `TextBlock` | `object` | Displays text, allowing control over font sizes, weight, and color. |
-| `TextInputStyle` | `string` | Style hint for `Input.Text`. |
 
 
 # <a name="list"></a>Element List
 
-Here is the full list of all 42 elements supported in Cardscript `0.0.6` (please see [Element summary](#element-summary) for a handy index).
-
-
-<hr>
-
-## The <a name="list-Action"></a>`Action` element
-
-____
-
-__Example JSON__
-
-``` json
-
-
-```
-
-
-
+Here is the full list of all 46 elements supported in Cardscript `0.0.6` (please see [Element summary](#element-summary) for a handy index).
 
 
 <hr>
@@ -511,7 +510,10 @@ __Allows to cancel out of a form.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Action.Cancel",
+  "title": "Cancel"
+}
 
 ```
 
@@ -538,7 +540,11 @@ __When invoked, show the given url either by launching it in an external web bro
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Action.OpenUrl",
+  "title": "Open Url",
+  "url": "https://github.com/wmfs/cardscript"
+}
 
 ```
 
@@ -566,7 +572,10 @@ __Allows to save a form to continue later.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Action.Save",
+  "title": "Save"
+}
 
 ```
 
@@ -593,7 +602,25 @@ __Defines an AdaptiveCard which is shown to the user when the button or link is 
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Action.ShowCard",
+  "title": "Action.ShowCard",
+  "card": {
+    "type": "AdaptiveCard",
+    "body": [
+      {
+        "type": "TextBlock",
+        "text": "What do you think?"
+      },
+      {
+        "id": "opinion",
+        "type": "Input.Text",
+        "spacing": "large",
+        "default": "Amazing!"
+      }
+    ]
+  }
+}
 
 ```
 
@@ -621,7 +648,13 @@ __Gathers input fields, merges with optional data field, and sends an event to t
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Action.Submit",
+  "title": "Submit",
+  "data": {
+    "x": "y"
+  }
+}
 
 ```
 
@@ -649,7 +682,24 @@ __ActionSet allows actions to be displayed within a card.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "ActionSet",
+  "spacing": "large",
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open Url",
+      "url": "https://github.com/wmfs/cardscript"
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Submit",
+      "data": {
+        "x": "y"
+      }
+    }
+  ]
+}
 
 ```
 
@@ -669,23 +719,6 @@ __Properties__
 
 <hr>
 
-## The <a name="list-Actions"></a>`Actions` element
-
-____
-
-__Example JSON__
-
-``` json
-
-
-```
-
-
-
-
-
-<hr>
-
 ## The <a name="list-AdaptiveCard"></a>`AdaptiveCard` element
 
 __Root element in an Adaptive Card.__
@@ -693,7 +726,42 @@ __Root element in an Adaptive Card.__
 __Example JSON__
 
 ``` json
-
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.0",
+  "body": [
+    {
+      "type": "Container",
+      "items": [
+        {
+          "type": "Jumbotron",
+          "backgroundImage": "wmfs/happy-people.jpg",
+          "title": "Register!",
+          "subtitle": "Let's get to know each other a bit better...",
+          "wash": "black"
+        },
+        {
+          "type": "TextBlock",
+          "text": "Name",
+          "wrap": true,
+          "separator": true
+        },
+        {
+          "type": "Input.Text",
+          "id": "name",
+          "placeholder": "e.g. Lucy Smith"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Submit"
+    }
+  ]
+}
 
 ```
 
@@ -714,14 +782,17 @@ __Properties__
 
 <hr>
 
-## The <a name="list-CardElement"></a>`CardElement` element
+## The <a name="list-AddressBlock"></a>`AddressBlock` element
 
-____
+__Displays an address.__
 
 __Example JSON__
 
 ``` json
-
+{
+  "type": "AddressBlock",
+  "dataPath": "addressBlock"
+}
 
 ```
 
@@ -731,10 +802,11 @@ __Properties__
 
 | Name | Type | Required | Description |
 | ---- | -----| -------- | ----------- |
-| `type` | string | `Required` |  |
-| `id` | string | `Optional` | A unique identifier associated with the element. |
-| `spacing` |  | `Optional` |  |
-| `separator` | boolean | `Optional` | When `true`, draw a separating line at the top of the element. |
+| `type` | string | `Required` | Must be `"AddressBlock"`. |
+| `title` | string | `Optional` | Title of the AddressBlock. |
+| `dataPath` | string | `Required` | Points to the holding the address. |
+| `multiline` | boolean | `Optional` | Wether the address in multiple lines. |
+| `lineDelimited` | string | `Optional` | The string of character(s) which the address is delimited by. |
 
 
 
@@ -742,31 +814,35 @@ __Properties__
 
 <hr>
 
-## The <a name="list-CardElements"></a>`CardElements` element
-
-____
-
-__Example JSON__
-
-``` json
-
-
-```
-
-
-
-
-
-<hr>
-
-## The <a name="list-CardView"></a>`CardView` element
+## The <a name="list-CardList"></a>`CardList` element
 
 __A container which opens a modal when clicked on to show a card.__
 
 __Example JSON__
 
 ``` json
-
+{
+  "id": "cardList",
+  "type": "CardList",
+  "editable": true,
+  "instanceTitleTemplate": "You thought: '{{item.opinion}}'.",
+  "addButtonLabel": "Click me!",
+  "card": {
+    "type": "AdaptiveCard",
+    "body": [
+      {
+        "type": "TextBlock",
+        "text": "What do you think?"
+      },
+      {
+        "id": "opinion",
+        "type": "Input.Text",
+        "spacing": "large",
+        "value": "Amazing!"
+      }
+    ]
+  }
+}
 
 ```
 
@@ -777,11 +853,12 @@ __Properties__
 | Name | Type | Required | Description |
 | ---- | -----| -------- | ----------- |
 | `id` | string | `Required` | A unique identifier associated with the element. |
-| `type` | string | `Required` | Must be `"CardView"`. |
-| `title` | string | `Required` | Text to be displayed as label of button. |
+| `type` | string | `Required` | Must be `"CardList"`. |
+| `addButtonLabel` | string | `Optional` | Text to be displayed as label of button. |
 | `card` |  | `Required` |  |
 | `instanceTitleTemplate` | string | `Optional` | A handlebars-like template for conjuring a title per instance. |
 | `instanceSubtitleTemplate` | string | `Optional` | A handlebars-like template for conjuring a subtitle per instance. |
+| `editable` | boolean | `Optional` | The CardList element can either act as a modal to display a block of Card Elements or as a form which can be completed and pushed to an array. |
 
 
 
@@ -789,16 +866,30 @@ __Properties__
 
 <hr>
 
-## The <a name="list-ChoiceInputStyle"></a>`ChoiceInputStyle` element
+## The <a name="list-Chip"></a>`Chip` element
 
-__Style hint for `Input.ChoiceSet`.__
+__A chip to display some text.__
 
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Chip",
+  "text": "Example",
+  "color": "good"
+}
 
 ```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `type` | string | `Required` | Must be `"Chip"`. |
+| `text` | string | `Required` | Text to be displayed in chip. |
+| `color` | string | `Optional` | Color of the chip |
 
 
 
@@ -813,7 +904,19 @@ __A container which expands when clicked on to show a card.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Collapsible",
+  "title": "Click me!",
+  "card": {
+    "type": "AdaptiveCard",
+    "body": [
+      {
+        "type": "TextBlock",
+        "text": "Hello!"
+      }
+    ]
+  }
+}
 
 ```
 
@@ -840,7 +943,19 @@ __Defines a container that is part of a ColumnSet.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Column",
+  "items": [
+    {
+      "type": "TextBlock",
+      "text": "col-1"
+    },
+    {
+      "type": "TextBlock",
+      "text": "col-1"
+    }
+  ]
+}
 
 ```
 
@@ -869,7 +984,33 @@ __ColumnSet divides a region into Columns, allowing elements to sit side-by-side
 __Example JSON__
 
 ``` json
-
+{
+  "type": "ColumnSet",
+  "columns": [
+    {
+      "type": "Column",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "col-1"
+        },
+        {
+          "type": "TextBlock",
+          "text": "col-1"
+        }
+      ]
+    },
+    {
+      "type": "Column",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "col-2"
+        }
+      ]
+    }
+  ]
+}
 
 ```
 
@@ -896,7 +1037,17 @@ __Containers group items together.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Container",
+  "color": "accent",
+  "spacing": "large",
+  "items": [
+    {
+      "type": "TextBlock",
+      "text": "Accent!"
+    }
+  ]
+}
 
 ```
 
@@ -926,7 +1077,10 @@ __Describes a Fact in a FactSet as a key/value pair.__
 __Example JSON__
 
 ``` json
-
+{
+  "title": "Hello:",
+  "value": "World"
+}
 
 ```
 
@@ -953,7 +1107,19 @@ __The FactSet element displays a series of facts (i.e. name/value pairs) in a ta
 __Example JSON__
 
 ``` json
-
+{
+  "type": "FactSet",
+  "facts": [
+    {
+      "title": "Hello:",
+      "value": "World"
+    },
+    {
+      "title": "HELLO:",
+      "value": "WORLD"
+    }
+  ]
+}
 
 ```
 
@@ -972,23 +1138,6 @@ __Properties__
 
 <hr>
 
-## The <a name="list-HorizontalAlignment"></a>`HorizontalAlignment` element
-
-__Controls how elements are horizontally positioned within their container.__
-
-__Example JSON__
-
-``` json
-
-
-```
-
-
-
-
-
-<hr>
-
 ## The <a name="list-Image"></a>`Image` element
 
 __Displays an image.__
@@ -996,7 +1145,12 @@ __Displays an image.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Image",
+  "url": "https://tymly.io/wp-content/uploads/2017/11/logo-tymly-main-colour.png",
+  "size": "large",
+  "horizontalAlignment": "left"
+}
 
 ```
 
@@ -1027,7 +1181,21 @@ __The ImageSet displays a collection of Images similar to a gallery.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "ImageSet",
+  "images": [
+    {
+      "type": "Image",
+      "url": "https://tymly.io/wp-content/uploads/2017/11/logo-tymly-main-colour.png",
+      "size": "medium"
+    },
+    {
+      "type": "Image",
+      "url": "https://tymly.io/wp-content/uploads/2017/11/logo-tymly-main-colour.png",
+      "size": "medium"
+    }
+  ]
+}
 
 ```
 
@@ -1047,16 +1215,28 @@ __Properties__
 
 <hr>
 
-## The <a name="list-ImageSize"></a>`ImageSize` element
+## The <a name="list-Input.Address"></a>`Input.Address` element
 
-__Controls the approximate size of the image. The physical dimensions will vary per host. Specify `"auto"` for true image dimension, or `"stretch"` to force it to fill the container.__
+__Lets a user enter an address.__
 
 __Example JSON__
 
 ``` json
-
+{
+  "id": "inputAddress",
+  "type": "Input.Address"
+}
 
 ```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.Address"`. |
 
 
 
@@ -1064,16 +1244,28 @@ __Example JSON__
 
 <hr>
 
-## The <a name="list-ImageStyle"></a>`ImageStyle` element
+## The <a name="list-Input.ApiLookup"></a>`Input.ApiLookup` element
 
-__Controls how this `Image` is displayed.__
+__Lets a user look up a value via an API.__
 
 __Example JSON__
 
 ``` json
-
+{
+  "id": "inputApiLookup",
+  "type": "Input.ApiLookup"
+}
 
 ```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.ApiLookup"`. |
 
 
 
@@ -1088,7 +1280,10 @@ __Describes a choice for use in a ChoiceSet.__
 __Example JSON__
 
 ``` json
-
+{
+  "title": "Choice 1",
+  "value": "CHOICE_1"
+}
 
 ```
 
@@ -1115,7 +1310,27 @@ __Allows a user to input a Choice.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Input.ChoiceSet",
+  "id": "choice",
+  "spacing": "medium",
+  "value": "CHOICE_1",
+  "choices": [
+    {
+      "title": "Choice 1",
+      "value": "CHOICE_1"
+    },
+    {
+      "title": "Choice 2",
+      "value": "CHOICE_2"
+    },
+    {
+      "title": "Choice 3",
+      "value": "CHOICE_3"
+    }
+  ],
+  "style": "expanded"
+}
 
 ```
 
@@ -1138,6 +1353,40 @@ __Properties__
 
 <hr>
 
+## The <a name="list-Input.Currency"></a>`Input.Currency` element
+
+__Lets a user enter a currency value.__
+
+__Example JSON__
+
+``` json
+{
+  "id": "currency",
+  "type": "Input.Currency",
+  "placeholder": "Input.Currency",
+  "spacing": "medium"
+}
+
+```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.Currency"`. |
+| `placeholder` | string | `Optional` | Description of the input desired. Displayed when no text has been input. |
+| `max` | number | `Optional` | Hint of maximum value (may be ignored by some clients). |
+| `min` | number | `Optional` | Hint of minimum value (may be ignored by some clients). |
+
+
+
+
+
+<hr>
+
 ## The <a name="list-Input.Date"></a>`Input.Date` element
 
 __Lets a user choose a date.__
@@ -1145,7 +1394,12 @@ __Lets a user choose a date.__
 __Example JSON__
 
 ``` json
-
+{
+  "id": "date",
+  "type": "Input.Date",
+  "placeholder": "Input.Date",
+  "spacing": "medium"
+}
 
 ```
 
@@ -1168,6 +1422,166 @@ __Properties__
 
 <hr>
 
+## The <a name="list-Input.DateTime"></a>`Input.DateTime` element
+
+__Lets a user enter a telephone number.__
+
+__Example JSON__
+
+``` json
+{
+  "id": "date",
+  "type": "Input.DateTime",
+  "placeholder": "Input.DateTime",
+  "spacing": "medium"
+}
+
+```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.DateTime"`. |
+| `placeholder` | string | `Optional` | Description of the input desired. Displayed when no text has been input. |
+
+
+
+
+
+<hr>
+
+## The <a name="list-Input.Email"></a>`Input.Email` element
+
+__Lets a user enter an email.__
+
+__Example JSON__
+
+``` json
+{
+  "id": "email",
+  "type": "Input.Email",
+  "placeholder": "Input.Email",
+  "spacing": "medium"
+}
+
+```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.Email"`. |
+| `placeholder` | string | `Optional` | Description of the input desired. Displayed when no text has been input. |
+
+
+
+
+
+<hr>
+
+## The <a name="list-Input.FileUpload"></a>`Input.FileUpload` element
+
+__Lets a user upload a file.__
+
+__Example JSON__
+
+``` json
+{
+  "type": "Input.FileUpload",
+  "spacing": "medium"
+}
+
+```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.FileUpload"`. |
+
+
+
+
+
+<hr>
+
+## The <a name="list-Input.Gender"></a>`Input.Gender` element
+
+__Lets a user enter a gender.__
+
+__Example JSON__
+
+``` json
+{
+  "id": "inputGender",
+  "type": "Input.Gender",
+  "preferNotToSay": true,
+  "preferToSelfDescribe": true,
+  "includeTransgender": true
+}
+
+```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.Gender"`. |
+| `term` | string | `Optional` | Whether the gender or sex should be asked. |
+| `preferNotToSay` | boolean | `Optional` | Includes Prefer not to say gender in list. |
+| `preferToSelfDescribe` | boolean | `Optional` | Includes Prefer not to self describe gender in list. |
+| `includeTransgender` | boolean | `Optional` | Includes transgender in list. |
+
+
+
+
+
+<hr>
+
+## The <a name="list-Input.Name"></a>`Input.Name` element
+
+__Lets a user enter a name.__
+
+__Example JSON__
+
+``` json
+{
+  "id": "name",
+  "type": "Input.Name",
+  "placeholder": "Input.Name",
+  "spacing": "medium"
+}
+
+```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.Name"`. |
+
+
+
+
+
+<hr>
+
 ## The <a name="list-Input.Number"></a>`Input.Number` element
 
 __Allows a user to enter a number.__
@@ -1175,7 +1589,12 @@ __Allows a user to enter a number.__
 __Example JSON__
 
 ``` json
-
+{
+  "id": "number",
+  "type": "Input.Number",
+  "placeholder": "Input.Number",
+  "spacing": "medium"
+}
 
 ```
 
@@ -1198,6 +1617,41 @@ __Properties__
 
 <hr>
 
+## The <a name="list-Input.Signature"></a>`Input.Signature` element
+
+__Lets a user enter a signature.__
+
+__Example JSON__
+
+``` json
+{
+  "id": "inputSignature",
+  "type": "Input.Signature",
+  "agreement": "I agree that...",
+  "saveText": "Send",
+  "guidance": "Please enter your signature below..."
+}
+
+```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.Signature"`. |
+| `agreement` | string | `Optional` | Agreement text to be displayed above the signature pad. |
+| `saveText` | string | `Optional` | Customise the text of the save button. |
+| `guidance` | string | `Optional` | Guidance text to be displayed with the signature button. |
+
+
+
+
+
+<hr>
+
 ## The <a name="list-Input.Slider"></a>`Input.Slider` element
 
 __Lets a user enter value with a slider.__
@@ -1205,7 +1659,15 @@ __Lets a user enter value with a slider.__
 __Example JSON__
 
 ``` json
-
+{
+  "id": "slider",
+  "type": "Input.Slider",
+  "spacing": "medium",
+  "min": -20,
+  "max": 20,
+  "step": 4,
+  "value": 3
+}
 
 ```
 
@@ -1228,6 +1690,37 @@ __Properties__
 
 <hr>
 
+## The <a name="list-Input.TelephoneNumber"></a>`Input.TelephoneNumber` element
+
+__Lets a user enter a telephone number.__
+
+__Example JSON__
+
+``` json
+{
+  "id": "inputTelephoneNumber",
+  "type": "Input.TelephoneNumber",
+  "placeholder": "Input.TelephoneNumber",
+  "spacing": "medium"
+}
+
+```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `id` | string | `Required` | Unique identifier for the value. Used to identify collected input when the Submit action is performed. |
+| `type` | string | `Required` | Must be `"Input.TelephoneNumber"`. |
+
+
+
+
+
+<hr>
+
 ## The <a name="list-Input.Text"></a>`Input.Text` element
 
 __Lets a user enter text.__
@@ -1235,7 +1728,14 @@ __Lets a user enter text.__
 __Example JSON__
 
 ``` json
-
+{
+  "id": "textEditor",
+  "type": "Input.Text",
+  "placeholder": "Input.Text",
+  "spacing": "medium",
+  "editor": true,
+  "value": "editor: true"
+}
 
 ```
 
@@ -1252,6 +1752,7 @@ __Properties__
 | `style` |  | `Optional` |  |
 | `type` | string | `Required` | Must be `"Input.Text"`. |
 | `value` | string | `Optional` | The initial value for this field. |
+| `editor` | boolean | `Optional` | Whether the field should be a WYSIWYG (“what you see is what you get”) editor, if false then plain text field. |
 
 
 
@@ -1266,7 +1767,12 @@ __Lets a user select a time.__
 __Example JSON__
 
 ``` json
-
+{
+  "id": "time",
+  "type": "Input.Time",
+  "placeholder": "Input.Time",
+  "spacing": "medium"
+}
 
 ```
 
@@ -1296,7 +1802,12 @@ __Lets a user choose between two options.__
 __Example JSON__
 
 ``` json
-
+{
+  "id": "toggle",
+  "type": "Input.Toggle",
+  "spacing": "medium",
+  "title": "Input.Toggle"
+}
 
 ```
 
@@ -1326,7 +1837,13 @@ __An element typically placed at the top of a card to describe its purpose.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Jumbotron",
+  "backgroundImage": "wmfs/pizza.jpg",
+  "title": "Title",
+  "subtitle": "Subtitle",
+  "wash": "black"
+}
 
 ```
 
@@ -1348,6 +1865,33 @@ __Properties__
 
 <hr>
 
+## The <a name="list-Map"></a>`Map` element
+
+__Displays a map.__
+
+__Example JSON__
+
+``` json
+{
+  "type": "Map"
+}
+
+```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `type` | string | `Required` | Must be `"Map"`. |
+
+
+
+
+
+<hr>
+
 ## The <a name="list-Media"></a>`Media` element
 
 __Displays a media player for audio or video content.__
@@ -1355,7 +1899,16 @@ __Displays a media player for audio or video content.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Media",
+  "poster": "https://adaptivecards.io/content/poster-video.png",
+  "sources": [
+    {
+      "mimeType": "video/mp4",
+      "url": "https://adaptivecardsblob.blob.core.windows.net/assets/AdaptiveCardsOverviewVideo.mp4"
+    }
+  ]
+}
 
 ```
 
@@ -1383,7 +1936,10 @@ __Defines a source for a Media element__
 __Example JSON__
 
 ``` json
-
+{
+  "mimeType": "video/mp4",
+  "url": "https://adaptivecardsblob.blob.core.windows.net/assets/AdaptiveCardsOverviewVideo.mp4"
+}
 
 ```
 
@@ -1402,16 +1958,28 @@ __Properties__
 
 <hr>
 
-## The <a name="list-SeparatorStyle"></a>`SeparatorStyle` element
+## The <a name="list-PhaseBanner"></a>`PhaseBanner` element
 
-__Indicates whether there should be a visible separator (i.e. a line) between the element and its predecessor. If not specified, no separator is displayed. A separator will only be displayed if there is a preceding element.__
+__Displays a banner highlighting a phase.__
 
 __Example JSON__
 
 ``` json
-
+{
+  "type": "PhaseBanner",
+  "phase": "alpha"
+}
 
 ```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `type` | string | `Required` | Must be `"PhaseBanner"`. |
+| `phase` | string | `Optional` | The phase which the service is in. |
 
 
 
@@ -1419,16 +1987,26 @@ __Example JSON__
 
 <hr>
 
-## The <a name="list-SpacingStyle"></a>`SpacingStyle` element
+## The <a name="list-Separator"></a>`Separator` element
 
-__Controls the amount of spacing between this element and the preceding element.__
+__Displays a horizontal line.__
 
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Separator"
+}
 
 ```
+
+
+
+__Properties__
+
+| Name | Type | Required | Description |
+| ---- | -----| -------- | ----------- |
+| `type` | string | `Required` | Must be `"Separator"`. |
 
 
 
@@ -1443,7 +2021,16 @@ __Defines a container that is part of a TabSet.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Tab",
+  "title": "Tab 1",
+  "items": [
+    {
+      "type": "TextBlock",
+      "text": "Tab 1 Content"
+    }
+  ]
+}
 
 ```
 
@@ -1470,7 +2057,32 @@ __TabSet allows to display content through various tabs.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "TabSet",
+  "spacing": "large",
+  "tabs": [
+    {
+      "type": "Tab",
+      "title": "Tab 1",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "Tab 1 Content"
+        }
+      ]
+    },
+    {
+      "type": "Tab",
+      "title": "Tab 2",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "Tab 2 Content"
+        }
+      ]
+    }
+  ]
+}
 
 ```
 
@@ -1496,7 +2108,18 @@ __Displays text, allowing control over font sizes, weight, and color.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "Table",
+  "title": "Opinions (Add some via CardList example above to see them appear in Table here)",
+  "arrayPath": "cardList",
+  "columns": [
+    {
+      "title": "Opinion",
+      "field": "opinion"
+    }
+  ],
+  "resultLimit": 5
+}
 
 ```
 
@@ -1525,7 +2148,11 @@ __Displays text, allowing control over font sizes, weight, and color.__
 __Example JSON__
 
 ``` json
-
+{
+  "type": "TextBlock",
+  "text": "color: good",
+  "color": "good"
+}
 
 ```
 
@@ -1544,23 +2171,6 @@ __Properties__
 | `type` | string | `Required` | Must be `"TextBlock"`. |
 | `weight` | string | `Optional` | Controls the weight of `TextBlock` elements. |
 | `wrap` | boolean | `Optional` | If `true`, allow text to wrap. Otherwise, text is clipped. |
-
-
-
-
-
-<hr>
-
-## The <a name="list-TextInputStyle"></a>`TextInputStyle` element
-
-__Style hint for `Input.Text`.__
-
-__Example JSON__
-
-``` json
-
-
-```
 
 
 
@@ -1653,5 +2263,8 @@ __Here are some [Node.js](https://nodejs.org/en/)-based utilities to help workin
 | `cardscript-to-quasar` | Produces a template for use with Quasar from some Cardscript. | [Here](https://github.com/wmfs/cardscript/tree/master/packages/cardscript-to-quasar) | [Here](https://www.npmjs.com/package/cardscript-to-quasar)  |
 | `cardscript-to-vuelidate` | Takes in a Cardscript JSON object and attempts to extract validation schema from the widgets. | [Here](https://github.com/wmfs/cardscript/tree/master/packages/cardscript-to-validation-schema) | [Here](https://www.npmjs.com/package/cardscript-to-vuelidate)  |
 | `cardscript-vue-sdk` | An SDK for using Cardscript with Vue/Vuetify | [Here](https://github.com/wmfs/cardscript/tree/master/packages/cardscript-simple-vue) | [Here](https://www.npmjs.com/package/cardscript-vue-sdk)  |
+| `@wmfs/json-schema-to-cardscript` | Scaffold Cardscript from a JSON-Schema schema | [Here](https://github.com/wmfs/cardscript/tree/master/packages/json-schema-to-cardscript) | [Here](https://www.npmjs.com/package/@wmfs/json-schema-to-cardscript)  |
 | `react-jsonschema-form-to-cardscript` | Produces Cardscript converted from react-jsonschema-form file. | [Here](https://github.com/wmfs/cardscript/tree/master/packages/react-jsonschema-form-to-cardscript) | [Here](https://www.npmjs.com/package/react-jsonschema-form-to-cardscript)  |
+| `@wmfs/tymly-cardscript-sdk` | Tymly Cardscript SDK | [Here](https://github.com/wmfs/cardscript/tree/master/packages/tymly-cardscript-sdk) | [Here](https://www.npmjs.com/package/@wmfs/tymly-cardscript-sdk)  |
+| `tymly-cardscript-sdk-doc-generator` | Produces a README.md file for the tymly-cardscript-sdk package. | [Here](https://github.com/wmfs/cardscript/tree/master/packages/tymly-cardscript-sdk-doc-generator) | [Here](https://www.npmjs.com/package/tymly-cardscript-sdk-doc-generator)  |
 
